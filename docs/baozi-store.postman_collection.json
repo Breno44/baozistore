@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Baozi Store API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Cliente",
+      "item": [
+        {
+          "name": "Criar cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Breno4735404\",\n  \"clienteDesde\": \"2026-11-30\"\n}" },
+            "url": "{{baseUrl}}/clientes"
+          }
+        },
+        { "name": "Listar clientes", "request": { "method": "GET", "url": "{{baseUrl}}/clientes" } },
+        { "name": "Consultar cliente por ID", "request": { "method": "GET", "url": "{{baseUrl}}/clientes/1" } },
+        {
+          "name": "Atualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Breno4735404\",\n  \"clienteDesde\": \"2026-11-01\"\n}" },
+            "url": "{{baseUrl}}/clientes/1"
+          }
+        },
+        { "name": "Apagar cliente", "request": { "method": "DELETE", "url": "{{baseUrl}}/clientes/2" } }
+      ]
+    },
+    {
+      "name": "Produto",
+      "item": [
+        {
+          "name": "Criar produto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Baozi de Porco\",\n  \"preco\": 8.50,\n  \"estoque\": true\n}" },
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        { "name": "Listar produtos", "request": { "method": "GET", "url": "{{baseUrl}}/produtos" } },
+        { "name": "Consultar produto por ID", "request": { "method": "GET", "url": "{{baseUrl}}/produtos/1" } },
+        {
+          "name": "Atualizar produto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Baozi de Porco\",\n  \"preco\": 9.00,\n  \"estoque\": true\n}" },
+            "url": "{{baseUrl}}/produtos/1"
+          }
+        },
+        { "name": "Apagar produto", "request": { "method": "DELETE", "url": "{{baseUrl}}/produtos/2" } }
+      ]
+    },
+    {
+      "name": "Pedido",
+      "item": [
+        {
+          "name": "Criar pedido",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"cliente\": { \"id\": 1 },\n  \"produto\": { \"id\": 1 },\n  \"quantidade\": 6\n}" },
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        { "name": "Listar pedidos", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos" } },
+        { "name": "Consultar pedido por ID", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos/1" } },
+        {
+          "name": "Atualizar pedido",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"cliente\": { \"id\": 1 },\n  \"produto\": { \"id\": 1 },\n  \"quantidade\": 10\n}" },
+            "url": "{{baseUrl}}/pedidos/1"
+          }
+        },
+        { "name": "Apagar pedido", "request": { "method": "DELETE", "url": "{{baseUrl}}/pedidos/2" } }
+      ]
+    }
+  ]
+}
